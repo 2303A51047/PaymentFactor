@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Food Delivery App - Payments</title>
+</head>
+<body>
+  <h2>Select Payment Method</h2>
+  <button onclick="pay('upi')">Pay with UPI</button>
+  <button onclick="pay('wallet')">Pay with Wallet</button>
+  <button onclick="pay('card')">Pay with Credit Card</button>
+
+  <script src="paymentFactory.js"></script>
+  <script>
+    function pay(type) {
+      let factory;
+      if (type === 'upi') factory = new UPIPaymentFactory();
+      else if (type === 'wallet') factory = new WalletPaymentFactory();
+      else if (type === 'card') factory = new CreditCardPaymentFactory();
+
+      processPayment(factory, 500);
+    }
+  </script>
+</body>
+</html>

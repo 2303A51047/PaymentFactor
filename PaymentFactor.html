@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Abstract Factory - Payment System</title>
+</head>
+<body>
+  <h2>Food Delivery App - Payment System</h2>
+  <p>Select a payment method:</p>
+
+  <button onclick="pay('upi')">Pay with UPI</button>
+  <button onclick="pay('wallet')">Pay with Wallet</button>
+  <button onclick="pay('card')">Pay with Credit Card</button>
+
+  <h3>Payment Log:</h3>
+  <div id="log"></div>
+
+  <script>
+    // Abstract Products
+    class Payment {
+      pay(amount) {}
+    }
+
+    // Concrete Products
+    class UPIPayment extends Payment {
+      pay(amount) {
+        logMessage(`Paid ₹${amount} using UPI.`);
+      }
+    }
+
+    class WalletPayment extends Payment {
+      pay(amount) {
+        logMessage(`Paid ₹${amount} using Wallet.`);
+      }
+    }
+
+    class CreditCardPayment extends Payment {
+      pay(amount) {
+        logMessage(`Paid ₹${amount} using Credit Card.`);
+      }
+    }
+
+    // Abstract Factory
+    class PaymentFactory {
+      createPayment() {}
+    }
+
+    // Concrete Factories
+    class UPIPaymentFactory extends PaymentFactory {
+      createPayment() {
+        return new UPIPayment();
+      }
+    }
+
+    class WalletPaymentFactory extends PaymentFactory {
+      createPayment() {
+        return new WalletPayment();
+      }
+    }
+
+    class CreditCardPaymentFactory extends PaymentFactory {
+      createPayment() {
+        return new CreditCardPayment();
+      }
+    }
+
+    // Client Code
+    function processPayment(factory, amount) {
+      const payment = factory.createPayment();
+      payment.pay(amount);
+    }
+
+    // Button Handler
+    function pay(type) {
+      let factory;
+      if (type === 'upi') factory = new UPIPaymentFactory();
+      else if (type === 'wallet') factory = new WalletPaymentFactory();
+      else if (type === 'card') factory = new CreditCardPaymentFactory();
+
+      processPayment(factory, 500);
+    }
+
+    // Utility: log messages to page
+    function logMessage(msg) {
+      const logDiv = document.getElementById("log");
+      const p = document.createElement("p");
+      p.textContent = msg;
+      logDiv.appendChild(p);
+    }
+
+    // Demo run on load
+    window.onload = () => {
+      processPayment(new UPIPaymentFactory(), 500); 
+      processPayment(new WalletPaymentFactory(), 300);
+      processPayment(new CreditCardPaymentFactory(), 1000);
+    };
+  </script>
+</body>
+</html>
